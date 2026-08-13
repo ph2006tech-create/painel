@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI - Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="top-bar">
+    <div class="logo">
+      <img src="img/Logo-novo-SENAI_-sem-slogan_755X325.png" alt="Logo SENAI">
+    </div>
+    <h1 class="title">Sistema de Login</h1>
+    <div class="clock" id="clock"></div>
+  </header>
+
+  <!-- Container Principal -->
+  <main class="main-container">
+    <div class="login-card">
+      <div class="card-header">
+        <h2>Acesso ao Sistema</h2>
+        <p>Entre com suas credenciais</p>
+      </div>
+
+      <form onsubmit="login(event)">
+        <div class="input-group">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" placeholder="Digite seu usuário">
+        </div>
+
+        <div class="input-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" placeholder="Digite sua senha">
+        </div>
+
+        <button type="submit">Entrar no Sistema</button>
+        <a href="#" class="forgot">Esqueceu sua senha?</a>
+        <p id="message" class="message"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

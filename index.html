@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENAI - Sistema de Horários</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Música de fundo -->
+    <audio id="backgroundMusic" loop preload="metadata">
+        <source src="musica/" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <!-- Controle de voz -->
+    <div class="voice-control">
+        <button id="voiceToggle" class="voice-button" title="Leitor de voz">
+            <i data-lucide="mic" id="voiceIcon"></i>
+        </button>
+    </div>
+
+    <!-- Controle de música de fundo -->
+    <div class="music-control">
+        <button id="musicToggle" class="music-button" title="Música de fundo">
+            <i data-lucide="volume-2" id="musicIcon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-container">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <div class="header-text">
+                        <a href="login.html">
+                            <img src="img/Logo-novo-SENAI_-sem-slogan_755X325.png" alt="Logo do SENAI" width="150">
+                        </a>
+                        <p>Sistema de Horários</p>
+                    </div>
+                    <div class="senai-info-block">
+                        <div class="info-item">
+                            <i data-lucide="map-pin"></i>
+                            <span>SENAI Vitória</span>
+                        </div>
+                        <div class="info-item">
+                            <i data-lucide="phone"></i>
+                            <span>(27) 3334-5700</span>
+                        </div>
+                        <div class="info-item">
+                            <i data-lucide="mail"></i>
+                            <span>vitoria@es.senai.br</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-board">
+                    <div class="notice-header">
+                        <i data-lucide="megaphone"></i>
+                        <h3>Quadro de Avisos</h3>
+                    </div>
+                    <div class="notice-content">
+                        <p id="currentNotice">📢 Bem-vindos ao novo sistema de horários SENAI!</p>
+                    </div>
+                </div>
+
+                <div class="clock-container">
+                    <div class="clock-time" id="currentTime">00:00:00</div>
+                    <div class="clock-date" id="currentDate">Carregando...</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="content-grid">
+                <!-- Schedule Table -->
+                <div class="schedule-section">
+                    <div class="schedule-container">
+                        <div class="schedule-header">
+                            <i data-lucide="calendar"></i>
+                            <h3 id="scheduleTitle">Horários e Ambientes - Hoje</h3>
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div class="table-container" id="tableContainer">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th>Início</th>
+                                        <th>Fim</th>
+                                        <th>Turma</th>
+                                        <th>Instrutor</th>
+                                        <th>Unidade Curricular</th>
+                                        <th>Ambiente</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scheduleTableBody">
+                                    <!-- Table rows populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="sidebar-indicator"></div>
+                        <h3>Campanhas & Motivação</h3>
+                    </div>
+
+                    <!-- Main Campaign Card -->
+                    <div class="campaign-card" id="mainCampaignCard" contenteditable="true">
+                        <div class="campaign-content">
+                            <div class="campaign-header">
+                                <div class="campaign-info">
+                                    <h4 id="campaignTitle">Carregando...</h4>
+                                    <p id="campaignSubtitle">Carregando...</p>
+                                    <p id="campaignDescription">Carregando...</p>
+                                </div>
+                                <span class="campaign-icon" id="campaignIcon">🎓</span>
+                            </div>
+                            <div class="quote-container">
+                                <div class="quote-content">
+                                    <span class="quote-icon">💬</span>
+                                    <div class="quote-text">
+                                        <p id="dailyQuote">Carregando frase do dia...</p>
+                                        <p class="quote-date" id="quoteDate">Frase do dia</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="decorative-elements">
+                            <div class="decoration decoration-1"></div>
+                            <div class="decoration decoration-2"></div>
+                            <div class="decoration decoration-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Cards -->
+                    <div class="additional-cards" contenteditable="true">
+                        <div class="tip-card">
+                            <div class="tip-header">
+                                <i data-lucide="lightbulb"></i>
+                                <h3>Dicas do dia</h3>
+                            </div>
+                            <p id="tipText">Carregando...</p>
+                        </div>
+                        <div class="info-card care-card">
+                            <div class="card-header">
+                                <i data-lucide="users"></i>
+                                <h5>SENAI Cuida</h5>
+                            </div>
+                            <p>Sua saúde e bem-estar são nossa prioridade. Juntos somos mais fortes!</p>
+                        </div>
+                    </div>
+
+                    <div class="statistics-section">
+                        <div class="stats-header">
+                            <i data-lucide="clock"></i>
+                            <h4>Turno Atual</h4>
+                        </div>
+                        <div class="current-shift-info">
+                            <div class="shift-badge" id="currentShiftBadge">
+                                <div class="shift-icon">☀️</div>
+                                <div class="shift-details">
+                                    <div class="shift-name" id="shiftName">MATUTINO</div>
+                                    <div class="shift-time" id="shiftTime">07:00 - 12:00</div>
+                                </div>
+                            </div>
+                          
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="Script.js"></script>
+    
+</body>
+</html>
